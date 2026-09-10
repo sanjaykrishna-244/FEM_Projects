@@ -83,7 +83,7 @@ plt.savefig('deckframe/nodeformation.png')
 plt.show()
 
 # __ Applying loads and boundary conditions __
-loadpoint1 = (1.5, 0)
+loadpoint1 = (0.75, 1)
 simplesupportpoint1 = beam1.start
 simplesupportpoint2 = beam2.end
 
@@ -106,7 +106,7 @@ for element in elements:
     plt.plot(x, y, color = (1, 0, 1))
 plt.axis('equal')
 plt.grid()
-plt.title("Static Deformation under static load of -1000000 vertical load")
+plt.title("Static Deformation under static load of -100000 N vertical load")
 plt.xlabel("in (m)")
 plt.ylabel("in (m)")
 plt.savefig('deckframe/staticdeformation.png')
@@ -118,22 +118,28 @@ modeshapes = modalresults["Modeshapes"]
 nat_freqs = modalresults["Natural Frequencies"]
 print((nat_freqs[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]))
 plt.figure()
-i = 2
+i = 1
 modeshape1 = modeshapes[:, i]
-for element in elements:
-    dofs = element.dof()
-    u = modeshape1[dofs[[0, 3]]]
-    v = modeshape1[dofs[[1, 4]]]
-    x = [element.node1.coords[0], element.node2.coords[0]] + u
-    y = [element.node1.coords[1], element.node2.coords[1]] + v
-    plt.plot(x, y, color = (1, 0, 0.5))
+for i in range(3):
+    modeshape1 = modeshapes[:, i]
+    for element in elements:
+        dofs = element.dof()
+        u = modeshape1[dofs[[0, 3]]]
+        v = modeshape1[dofs[[1, 4]]]
+        x = [element.node1.coords[0], element.node2.coords[0]] + u
+        y = [element.node1.coords[1], element.node2.coords[1]] + v
+        if element.ID == 1:
+            plt.plot(x, y, color = (i * 0.3, 0, 1 - i * 0.3), label = f"Mode {i+1}, f = {nat_freqs[i]}")
+        else:
+            plt.plot(x, y, color = (i*0.3, 0, 1 - i*0.3))
 plt.grid()
-plt.title(f"Modeshape of {i+1}th natural frequncy \n f = {nat_freqs[i]}")
+plt.title(f"Modeshapes of 3 natural frequncies")
 plt.xlabel("in (m)")
 plt.ylabel("in (m)")
+plt.legend()
 plt.savefig('deckframe/modeshape3.png')
 plt.show()
-'''
+
 freqs = np.concat(
     (np.arange(0, (nat_freqs[0] // 10) *10, 10),
     np.arange((nat_freqs[0] // 10) * 10, (nat_freqs[0] // 10) * 10 + 10, 0.1),
@@ -148,10 +154,9 @@ responses = harmonicresults["Deformations"]
 midspanVresponse = responses[nodesmap[loadpoint1].ID*3 + 1, :]
 plt.figure()
 plt.semilogy(freqs, np.abs(midspanVresponse), color = (0, 0, 1))
-plt.title("FRF of simply supported beam\n at midspan under -1000000N harmonic load")
+plt.title("FRF of simply supported beam\n at midspan under -100000 N harmonic load")
 plt.xlabel("Frequency (Hz)")
 plt.ylabel("Deformation (m)")
 plt.grid('both')
 plt.savefig('deckframe/FRF.png')
 plt.show()
-'''
