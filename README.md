@@ -11,15 +11,18 @@ A modular finite element analysis (FEA) framework developed in Python for struct
 ### Axial, Bending, Torional vibrational analysis of Euler-Bernoulli Beam
 
 ## Numerical Methods Used
-- Finite Element Formulation
+- Finite Element Formulation for Euler-Bernoulli Beams(slender)
 - Shape Function Interpolation
 - Consistent Mass/Stiffness Matrix Formulation
 - Generalized Eigenvalue Solution:
-                          Kϕ = λMϕ
-- Stress Recovery:
-                          σ= N / A ± My / I
-- Matrix Assembly 
-- Sparse-style global assembly logic
+                Kϕ = λMϕ
+- Frequency Responce Function:
+            {i} D(ω) = K - ω^2M + iwC
+                H(ω) = D^-1(ω)
+            {ii}H(ω) = Σ(ϕ_r*ϕ_f) / (ω_n^2 - ω^2 + iωζ)
+        Results are computed by either ways
+                X(ω) = H(ω)F(ω)
+
 
 ## Tools and Libraries
 > | Python |
