@@ -16,3 +16,17 @@ class Circle:
         self.radius = radius
         self.A = pi * (radius ** 2.0)
         self.Izz = pi * (radius ** 4.0) / 4.0
+
+# __ Hollow Circular cross-section __
+class HollowCircle:
+    def __init__(self, outerradius = 0.01, innerradius = 0.001):
+        self.outerradius = outerradius
+        self.innerradius = innerradius
+        self.A = pi * ((self.outerradius ** 2.0) - (self.innerradius ** 2.0))
+        self.Izz = (pi / 4.0) * ((self.outerradius ** 4.0) - (self.innerradius ** 4.0))
+
+# __ Custom cross-section __
+class Custom:
+    def __init__(self, A = 0.01, Izz = 1e-6):
+        self.A = A
+        self.Izz = Izz

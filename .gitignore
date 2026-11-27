@@ -6,3 +6,8 @@ __pycache__/
 /olderfiles
 sampl.py
 sample.xlsx
+/model1
+/btpmodel
+plate.py
+displacement_nodes_coordinates.csv
+unique_displacement_nodes.csv

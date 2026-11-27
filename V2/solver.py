@@ -102,7 +102,7 @@ def harmonic_full(loading:list, boundaryconditions:list, frequencies, K, M, C = 
         "Loading vector" : F
     }
 
-def harmonic_modalsuperposition(loading:list, boundaryconditions:list, frequencies, K, M, C = None, modeshapes = None, retainedmodes = 10):
+def harmonic_modalsuperposition(loading:list, boundaryconditions:list, frequencies, K, M, retainedmodes, C = None, modeshapes = None):
     # Modesahpes matrix of column vectors of modes shapes that are direct solution of modal analysis
     # naturalfreq: set of retained natural frequencies whose modeshape are used to calculate the FRF
     N = K.shape[0] 
@@ -142,13 +142,13 @@ def harmonic_modalsuperposition(loading:list, boundaryconditions:list, frequenci
 
     for i, f in enumerate(frequencies):
         w = 2 * np.pi * f
-        D = k - (w ** 2) * m
+        D = k - (w ** 2) * m + 1j * w * c
         q = Fm / D
         u = phi @ q
         responses.append(u)
 
     responses = np.array(responses).T
-    U = np.zeros((N, len(frequencies)))
+    U = np.zeros((N, len(frequencies)), dtype=complex)
     U[freedofs, :] = responses
 
     return {

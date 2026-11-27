@@ -33,8 +33,8 @@ def OneDMeshing(frame):
         beamobject = beam[0]
         beamtype = beamobject.type
         if beamtype == "Straight":
-            x = np.round(np.linspace(beamobject.start[0], beamobject.end[0], n), 5)
-            y = np.round(np.linspace(beamobject.start[1], beamobject.end[1], n), 5)
+            x = np.round(np.linspace(beamobject.start[0], beamobject.end[0], n), 6)
+            y = np.round(np.linspace(beamobject.start[1], beamobject.end[1], n), 6)
         elif beamtype == "Curved":
             theta1 = beamobject.start_angle()
             theta2 = beamobject.end_angle()
